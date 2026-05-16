@@ -1,0 +1,206 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0a0a0f;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Courier New', monospace;
+  overflow: hidden;
+  user-select: none;
+}
+
+#game-container {
+  position: relative;
+  width: 600px;
+  height: 400px;
+  background: linear-gradient(180deg, #0d0d1a 0%, #1a0a1a 100%);
+  border: 2px solid #ff00ff;
+  box-shadow: 0 0 40px rgba(255, 0, 255, 0.4), inset 0 0 80px rgba(0, 0, 0, 0.6);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#score-display {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 52px;
+  font-weight: bold;
+  color: #00ffff;
+  text-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff, 0 0 60px rgba(0, 255, 255, 0.5);
+  z-index: 10;
+  transition: transform 0.05s ease-out;
+}
+
+#best-score {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  font-size: 13px;
+  color: #ff00ff;
+  text-shadow: 0 0 10px #ff00ff;
+  opacity: 0.8;
+  z-index: 10;
+}
+
+.screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(10, 10, 15, 0.92);
+  z-index: 20;
+  gap: 12px;
+  backdrop-filter: blur(2px);
+}
+
+.screen.hidden {
+  display: none;
+  pointer-events: none;
+}
+
+.title {
+  font-size: 56px;
+  color: #ff00ff;
+  text-shadow: 0 0 30px #ff00ff, 0 0 60px #ff00ff, 0 0 100px rgba(255, 0, 255, 0.5);
+  letter-spacing: 10px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { text-shadow: 0 0 30px #ff00ff, 0 0 60px #ff00ff; transform: scale(1); }
+  50% { text-shadow: 0 0 50px #ff00ff, 0 0 100px #ff00ff; transform: scale(1.02); }
+}
+
+.instructions {
+  font-size: 20px;
+  color: #00ffff;
+  text-shadow: 0 0 15px #00ffff;
+  margin-top: 10px;
+}
+
+.instructions-sub {
+  font-size: 14px;
+  color: #666;
+  margin-top: -3px;
+}
+
+.btn {
+  margin-top: 35px;
+  padding: 16px 60px;
+  font-size: 22px;
+  font-family: inherit;
+  font-weight: bold;
+  color: #0a0a0f;
+  background: #00ffff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.6), 0 4px 15px rgba(0, 0, 0, 0.3);
+  transition: all 0.12s ease;
+}
+
+.btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 50px rgba(0, 255, 255, 0.8), 0 6px 20px rgba(0, 0, 0, 0.4);
+  background: #66ffff;
+}
+
+.btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+}
+
+.game-over-title {
+  font-size: 48px;
+  color: #ff3366;
+  text-shadow: 0 0 30px #ff3366, 0 0 60px rgba(255, 51, 102, 0.5);
+  letter-spacing: 6px;
+  animation: shake-title 0.5s ease-out;
+}
+
+@keyframes shake-title {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-15px) rotate(-1deg); }
+  40% { transform: translateX(15px) rotate(1deg); }
+  60% { transform: translateX(-8px); }
+  80% { transform: translateX(8px); }
+}
+
+.final-score {
+  font-size: 32px;
+  color: #00ffff;
+  text-shadow: 0 0 20px #00ffff;
+  margin: 10px 0;
+}
+
+.new-best {
+  font-size: 22px;
+  color: #ffff00;
+  text-shadow: 0 0 20px #ffff00;
+  animation: blink 0.4s ease-in-out infinite;
+}
+
+.new-best.hidden {
+  display: none;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.1); }
+}
+
+.sound-toggle {
+  position: absolute;
+  bottom: 18px;
+  right: 18px;
+}
+
+.icon-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid #555;
+  color: #888;
+  font-size: 18px;
+  padding: 10px 14px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.icon-btn:hover {
+  border-color: #00ffff;
+  color: #00ffff;
+  background: rgba(0, 255, 255, 0.1);
+}
+
+.shake {
+  animation: shake 0.25s ease-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-12px); }
+  40% { transform: translateX(12px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}

@@ -1,0 +1,182 @@
+# ==========================================
+# Archivos de Entorno (.env)
+# ==========================================
+.env
+.env.local
+.env.development
+.env.production
+.env.*
+
+# ==========================================
+# Secretos y Credenciales (Específico)
+# ==========================================
+*token*.json
+*token*.toml
+*token*.yaml
+*token*.yml
+*token*.ini
+*token*.txt
+*token*.env
+*private*.json
+*private*.toml
+*private*.yaml
+*private*.yml
+*private*.ini
+*private*.txt
+*private*.env
+*password*.json
+*password*.toml
+*password*.yaml
+*password*.yml
+*password*.ini
+*password*.txt
+*password*.env
+
+# ==========================================
+# Archivos Internos del Asistente/Proyecto
+# ==========================================
+spec.md
+SPEC.md
+SKILL.md
+skills/
+.skills/
+*.skill
+*.skills
+
+# ==========================================
+# Configuraciones Sensibles
+# ==========================================
+config.local.*
+config.secret.*
+config.private.*
+settings.local.*
+settings.secret.*
+settings.private.*
+*.local.json
+*.secret.json
+*.private.json
+*.local.yaml
+*.secret.yaml
+*.private.yaml
+*.local.yml
+*.secret.yml
+*.private.yml
+*.local.toml
+*.secret.toml
+*.private.toml
+*.local.ini
+*.secret.ini
+*.private.ini
+
+# ==========================================
+# Claves y Certificados
+# ==========================================
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+*.asc
+*.gpg
+id_rsa
+id_ed25519
+
+# ==========================================
+# Bases de Datos Locales
+# ==========================================
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.dump
+*.backup
+*.bak
+
+# ==========================================
+# Firebase y Service Accounts
+# ==========================================
+.firebase/
+firebase-debug.log*
+serviceAccount*.json
+*service-account*.json
+*firebase-admin*.json
+
+# ==========================================
+# Dependencias, Builds y Cachés
+# ==========================================
+node_modules/
+dist/
+build/
+out/
+target/
+.next/
+.nuxt/
+.cache/
+.parcel-cache/
+.turbo/
+coverage/
+.pnp
+.pnp.js
+
+# ==========================================
+# Rust
+# ==========================================
+# Se ignora la carpeta target/ (ya incluida arriba)
+#
+# Nota sobre Cargo.lock:
+# Si el proyecto es una LIBRERIA reutilizable, debes ignorar Cargo.lock
+# descomentando la línea de abajo. Si es una APLICACION (binario), 
+# deja Cargo.lock sin ignorar (trackeado) para compilaciones reproducibles.
+# Cargo.lock
+
+# ==========================================
+# Tauri
+# ==========================================
+src-tauri/target/
+# tauri.conf.json no se ignora por defecto, pero sí variantes locales/secretas
+*tauri.conf.local.*
+*tauri.conf.secret.*
+*tauri.conf.private.*
+
+# ==========================================
+# Logs
+# ==========================================
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+debug.log
+
+# ==========================================
+# Archivos del SO y Editores
+# ==========================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmp
+*.temp
+
+# ==========================================
+# Archivos Comprimidos/Exportados
+# ==========================================
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+
+# ==========================================
+# Datos Críticos y Backups
+# ==========================================
+data/private/
+data/secret/
+data/sensitive/
+backups/
+backup/

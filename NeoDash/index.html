@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Dash</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-container">
+    <div id="score-display">0</div>
+    <div id="best-score">BEST: 0</div>
+    <canvas id="game-canvas"></canvas>
+
+    <div id="start-screen" class="screen">
+      <h1 class="title">NEON DASH</h1>
+      <p class="instructions">TAP or SPACE to jump</p>
+      <p class="instructions-sub">Double jump available!</p>
+      <button id="start-btn" class="btn">START</button>
+      <div class="sound-toggle">
+        <button id="music-btn" class="icon-btn">🎵</button>
+        <button id="sound-btn" class="icon-btn">🔊</button>
+      </div>
+    </div>
+
+    <div id="game-over-screen" class="screen hidden">
+      <h2 class="game-over-title">GAME OVER</h2>
+      <p class="final-score">SCORE: <span id="final-score-value">0</span></p>
+      <p class="new-best hidden" id="new-best-msg">NEW BEST!</p>
+      <button id="restart-btn" class="btn">RETRY</button>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>🐍 Snake Game</h1>
+        <div class="score-board">
+            <span>Puntuación: <strong id="score">0</strong></span>
+            <span>Record: <strong id="high-score">0</strong></span>
+        </div>
+        <canvas id="gameCanvas" width="400" height="400"></canvas>
+        <div class="controls">
+            <button id="startBtn">Iniciar Juego</button>
+            <button id="pauseBtn" disabled>Pausa</button>
+        </div>
+        <div class="instructions">
+            <p>Usa las flechas ↑ ↓ ← → o WASD para mover la serpiente</p>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
